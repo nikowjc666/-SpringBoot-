@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.wjc.springboot_test.mapper.QuestionMapper">
+
+    <resultMap id="BaseResultMap" type="cn.wjc.springboot_test.entity.Question">
+        <id column="id" property="id" />
+        <result column="exam_id" property="examId" />
+        <result column="type" property="type" />
+        <result column="content" property="content" />
+        <result column="options" property="options" />
+        <result column="answer" property="answer" />
+        <result column="score" property="score" />
+        <result column="order_num" property="orderNum" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <select id="pageCC" resultMap="BaseResultMap">
+        select * from question ${ew.customSqlSegment}
+    </select>
+
+</mapper>
+
